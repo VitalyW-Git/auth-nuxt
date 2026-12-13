@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import type { LoginMethodType, LoginPayloadInterface } from '~/types/auth'
+import type { LoginMethodType } from '~/types/type/LoginMethodType'
+import type { LoginPayloadInterface } from '~/types/interface/LoginPayloadInterface'
 
 const { login } = useAuth()
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { OAuthProviderType } from '~/types/auth'
+import type { OAuthProviderType } from '~/types/type/OAuthProviderType'
 
 const emit = defineEmits<{
 	error: [messages: string[]]

@@ -8,6 +8,7 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "typecheck": "nuxt typecheck",
+    "test": "node --experimental-transform-types --experimental-test-isolation=none --test tests/*.test.mjs",
     "postinstall": "nuxt prepare"
   },
   "dependencies": {

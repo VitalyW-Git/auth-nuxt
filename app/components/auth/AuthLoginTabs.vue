@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Переключатель способа входа, макет Penpot «Login — Phone — Desktop 1440».
-import type { LoginMethodType } from '~/types/auth'
+import type { LoginMethodType } from '~/types/type/LoginMethodType'
 
 const method = defineModel<LoginMethodType>({ required: true })
 
