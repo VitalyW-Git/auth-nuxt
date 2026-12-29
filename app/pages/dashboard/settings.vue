@@ -62,7 +62,11 @@ const onLogout = async (): Promise<void> => {
 				</v-list>
 			</v-card-text>
 
-			<v-card-actions>
+			<v-card-actions class="flex-wrap ga-2">
+				<v-btn to="/clinic/schedule" color="primary" variant="tonal">Кабинет клиники</v-btn>
+				<v-btn v-if="user.role === 'ADMIN'" to="/admin/clinics" color="primary" variant="tonal">
+					Админ-панель
+				</v-btn>
 				<v-btn color="error" variant="tonal" :loading="isLoading" @click="onLogout">
 					Выйти
 				</v-btn>

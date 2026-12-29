@@ -1,6 +1,6 @@
 import { AuthApi } from '~/api/AuthApi'
 import { AuthStore } from '~/stores/AuthStore'
-import type { UserInterface } from '~/types/interface/UserInterface'
+import type { UserInterface } from '~/types/auth/interface/UserInterface'
 
 export default defineNuxtPlugin({
 	name: 'auth-store',

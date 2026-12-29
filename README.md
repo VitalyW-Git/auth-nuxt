@@ -62,7 +62,7 @@ Cookie сессии httpOnly, из JS её не видно, поэтому со�
 Поток вызовов: страница или компонент → `useAuth()` → `AuthStore` → `AuthApi` → существующий `$api`.
 
 - [`AuthStore`](app/stores/AuthStore.ts) хранит ссылку на реактивный профиль и выполняет действия
-  авторизации. Зависит от [`AuthApiInterface`](app/types/interface/AuthApiInterface.ts), не обращается к Axios,
+  авторизации. Зависит от [`AuthApiInterface`](app/types/auth/interface/AuthApiInterface.ts), не обращается к Axios,
   Nuxt-контексту или браузеру напрямую. Поздние ответы прежних запросов не меняют новую сессию.
 - [`AuthApi`](app/api/AuthApi.ts) реализует этот контракт, выполняет HTTP-запросы через переданный
   клиент и возвращает данные без обёртки `AxiosResponse`.
@@ -92,10 +92,19 @@ const { user, login, logout } = useAuth()
 Файл класса называется как класс: `AuthStore.ts`, `AuthApi.ts`. Каждый именованный тип
 данных находится в отдельном файле с указанием вида в имени: `UserInterface.ts`,
 `AuthApiInterface.ts`, `LoginResponseType.ts`; для перечислений используется суффикс `Enum`.
-В `app/types/` объявления разделяются по каталогам: `interface/` для интерфейсов,
-`type/` для псевдонимов типов, `enum/` для будущих перечислений. Каталог нового вида
-создаётся при появлении соответствующих объявлений. Соглашения Nuxt для composables,
-плагинов и страниц сохраняются.
+В `app/types/` первый уровень обозначает раздел приложения: `auth/` — авторизация
+и текущая сессия пользователя, `clinic/` — кабинет клиники и расписание, `shared/` —
+общие форматы ответов и ошибок API. Внутри каждого раздела объявления группируются
+по виду: `interface/`, `type/`, `enum/`. Новые разделы и виды добавляются по мере реализации;
+пустые каталоги заранее не создаются.
+
+Примеры: `app/types/auth/interface/AuthApiInterface.ts`,
+`app/types/clinic/interface/ScheduleResponseInterface.ts`,
+`app/types/clinic/type/ScheduleViewType.ts`,
+`app/types/shared/interface/NestErrorBodyInterface.ts`.
+Импорты содержат полный путь к конкретному файлу, например
+`~/types/auth/interface/AuthApiInterface`. Общих файлов реэкспорта нет.
+Соглашения Nuxt для composables, плагинов и страниц сохраняются.
 
 ## Проверки
 

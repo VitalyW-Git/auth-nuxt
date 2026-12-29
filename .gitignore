@@ -25,6 +25,7 @@ logs
 
 /AGENTS.md
 /.agents/
+/.codex/
 # Claude Code — конфигурация вынесена в ../claude-config (симлинки)
 /CLAUDE.md
 /.claude/

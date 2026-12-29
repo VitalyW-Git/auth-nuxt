@@ -1,0 +1,521 @@
+@use 'tokens' as *;
+.clinic {
+	font-family: 'Manrope', sans-serif;
+	color: $ink;
+	background: $bg;
+	min-height: 100vh;
+	display: flex;
+	:where(h1, h2, p) {
+		margin: 0;
+	}
+	a {
+		color: inherit;
+	}
+	button, a, select {
+		&:focus-visible {
+			outline: 2px solid $primary-dark;
+			outline-offset: 3px;
+		}
+	}
+	&__sidebar {
+		width: 248px;
+		flex-shrink: 0;
+		padding: 24px 16px;
+		background: $white;
+		border-right: 1px solid $line;
+		display: flex;
+		flex-direction: column;
+		min-height: 100vh;
+	}
+	&__brand {
+		display: flex;
+		gap: 12px;
+		align-items: center;
+		padding: 0 8px;
+		text-decoration: none;
+		font-size: 15px;
+		font-weight: 800;
+		small {
+			display: block;
+			color: $muted;
+			font-size: 12px;
+			font-weight: 400;
+		}
+	}
+	&__brand-mark {
+		width: 32px;
+		height: 32px;
+		border-radius: $radius-round;
+		background: $primary;
+		flex-shrink: 0;
+	}
+	&__selector {
+		display: block;
+		margin-top: 24px;
+		padding: 10px 12px;
+		border: 1px solid $line;
+		border-radius: $radius-navigation;
+		background: $bg;
+		span {
+			display: block;
+			color: $muted;
+			font-size: 11px;
+		}
+		select {
+			display: block;
+			width: 100%;
+			color: $ink;
+			font-size: 13px;
+			font-weight: 700;
+			appearance: auto;
+			border: 0;
+			background: transparent;
+		}
+	}
+	&__navigation {
+		margin-top: 20px;
+		display: grid;
+		gap: 4px;
+	}
+	&__nav-item {
+		border: 0;
+		background: transparent;
+		width: 100%;
+		display: flex;
+		gap: 12px;
+		align-items: center;
+		padding: 12px;
+		text-align: left;
+		text-decoration: none;
+		border-radius: $radius-navigation;
+		font-size: 14px;
+		font-weight: 600;
+		color: $muted;
+		&:disabled {
+			opacity: .65;
+			cursor: default;
+		}
+		&--active {
+			color: $primary-dark;
+			background: $tint;
+		}
+	}
+	&__account {
+		margin-top: auto;
+		padding: 20px 8px 0;
+		border-top: 1px solid $line;
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		text-decoration: none;
+		font-size: 13px;
+		font-weight: 700;
+		small {
+			display: block;
+			color: $muted;
+			font-size: 12px;
+			font-weight: 400;
+		}
+	}
+	&__avatar {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		width: 40px;
+		height: 40px;
+		border-radius: $radius-round;
+		background: $tint;
+		color: $primary-dark;
+		font-size: 14px;
+		font-weight: 700;
+	}
+	&__main {
+		min-width: 0;
+		flex: 1;
+		padding: 28px 32px 48px;
+	}
+	&__toolbar {
+		display: flex;
+		gap: 8px;
+		align-items: center;
+		flex-wrap: wrap;
+		margin-bottom: 20px;
+		h1 {
+			font-size: 28px;
+			font-weight: 800;
+			margin-right: 24px;
+		}
+		.v-btn {
+			text-transform: none;
+			letter-spacing: 0;
+			border-radius: $radius-control;
+			box-shadow: none;
+		}
+		.v-btn--variant-outlined {
+			border-color: $line;
+			background: $white;
+		}
+	}
+	&__date-controls {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+	&__date-label {
+		font-size: 15px;
+		font-weight: 700;
+	}
+	&__view-controls {
+		display: flex;
+		padding: 4px;
+		gap: 2px;
+		margin-left: auto;
+		border-radius: $radius-control;
+		background: $line;
+		button {
+			border: 0;
+			background: transparent;
+			padding: 7px 14px;
+			font-size: 13px;
+			border-radius: $radius-toggle;
+			color: $muted;
+			font-weight: 700;
+			&.is-active {
+				background: $white;
+				color: $ink;
+			}
+		}
+	}
+	&__summary {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 14px;
+		padding: 0 0 20px;
+		font-size: 12px;
+	}
+	&__pending-filter {
+		border: 0;
+		background: transparent;
+		color: $pending-ink;
+		text-decoration: underline;
+		font-weight: 700;
+	}
+	&__timezone {
+		color: $muted;
+		font-size: 11px;
+	}
+	&__legend {
+		display: flex;
+		gap: 8px;
+		margin-left: auto;
+		flex-wrap: wrap;
+	}
+	&__legend-item {
+		border-radius: $radius-pill;
+		padding: 4px 10px;
+		white-space: nowrap;
+		font-size: 11px;
+		font-weight: 600;
+		&::before {
+			content: '';
+			display: inline-block;
+			width: 7px;
+			height: 7px;
+			border-radius: $radius-round;
+			margin-right: 5px;
+			background: currentColor;
+		}
+		&--confirmed {
+			color: $primary-dark;
+			background: $tint;
+		}
+		&--pending {
+			color: $pending-ink;
+			background: $pending-bg;
+		}
+		&--completed {
+			color: $muted;
+			background: $completed-bg;
+		}
+		&--cancelled {
+			color: $cancelled-ink;
+			background: $cancelled-bg;
+		}
+	}
+	&__grid-scroll {
+		overflow: auto;
+		border: 1px solid $line;
+		border-radius: $radius-schedule;
+		background: $white;
+		max-height: calc(100vh - 170px);
+		min-height: 360px;
+	}
+	&__grid {
+		display: grid;
+		min-width: 100%;
+	}
+	&__time-column {
+		position: sticky;
+		left: 0;
+		z-index: 4;
+		background: $white;
+	}
+	&__time-body {
+		position: relative;
+		color: $muted;
+		font-size: 12px;
+		span {
+			position: absolute;
+			right: 10px;
+		}
+	}
+	&__doctor-column {
+		min-width: 0;
+		border-left: 1px solid $line;
+	}
+	&__doctor-heading {
+		position: sticky;
+		top: 0;
+		z-index: 3;
+		background: $white;
+		height: 68px;
+		padding: 10px;
+		border-bottom: 1px solid $line;
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		strong {
+			display: block;
+			font-size: 13px;
+			font-weight: 700;
+		}
+		small {
+			display: block;
+			font-size: 11px;
+			color: $muted;
+		}
+	}
+	&__day-body {
+		position: relative;
+		background: $completed-bg;
+	}
+	&__working-interval {
+		position: absolute;
+		left: 0;
+		right: 0;
+		background: $white;
+	}
+	&__day-body::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background: repeating-linear-gradient(to bottom, transparent 0, transparent 59px, $line 59px, $line 60px);
+	}
+	&__appointment {
+		z-index: 1;
+		position: absolute;
+		border: 1px solid $confirmed-line;
+		background: $tint;
+		border-radius: $radius-appointment;
+		text-align: left;
+		padding: 4px 8px;
+		overflow: hidden;
+		color: $ink;
+		font-size: 11px;
+		line-height: 16px;
+		span, strong {
+			display: block;
+		}
+		strong {
+			font-weight: 700;
+		}
+		&:hover {
+			filter: brightness(.97);
+		}
+		&--compact {
+			display: flex;
+			align-items: center;
+			gap: 7px;
+			padding-top: 1px;
+			padding-bottom: 1px;
+			white-space: nowrap;
+			strong {
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+		}
+		&--ongoing {
+			border: 2px solid $primary-dark;
+		}
+		&--pending {
+			background: $pending-bg;
+			border-color: $pending-line;
+		}
+		&--completed {
+			background: $completed-bg;
+			border-color: $line;
+			color: $muted;
+		}
+		&--cancelled {
+			background: $white;
+			border-color: $cancelled-line;
+			border-style: dashed;
+			color: $cancelled-ink;
+			strong {
+				text-decoration: line-through;
+			}
+		}
+	}
+	&__now-line {
+		position: absolute;
+		left: 0;
+		right: 0;
+		height: 2px;
+		background: $pending-ink;
+		z-index: 2;
+		pointer-events: none;
+	}
+	&__empty {
+		padding: 80px 24px;
+		text-align: center;
+		color: $muted;
+		h2 {
+			color: $ink;
+			margin: 18px 0 12px;
+			font-size: 22px;
+		}
+		p {
+			max-width: 580px;
+			margin: auto;
+		}
+	}
+	&__empty-note {
+		margin-top: 16px;
+		color: $muted;
+	}
+	&__sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		overflow: hidden;
+		clip: rect(0,0,0,0);
+		white-space: nowrap;
+	}
+	@include below($breakpoint-desktop) {
+		&__toolbar h1 {
+			margin-right: 4px;
+		}
+		&__main {
+			padding: 24px;
+		}
+		&__legend {
+			margin-left: 0;
+		}
+		&__view-controls {
+			margin-left: 0;
+		}
+	}
+	@include below($breakpoint-tablet) {
+		flex-direction: column;
+		&__sidebar {
+			width: 100%;
+			min-height: auto;
+			padding: 16px;
+			border-right: 0;
+			border-bottom: 1px solid $line;
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 12px;
+		}
+		&__brand {
+			padding: 0;
+		}
+		&__selector {
+			margin: 0;
+		}
+		&__navigation {
+			display: none;
+		}
+		&__account {
+			margin: 0;
+			padding: 0;
+			border: 0;
+			grid-column: 1 / -1;
+		}
+		&__main {
+			padding: 20px 16px;
+		}
+		&__grid-scroll {
+			max-height: 72vh;
+		}
+		&__toolbar h1 {
+			width: 100%;
+			font-size: 25px;
+		}
+		&__date-label {
+			width: 100%;
+			order: 2;
+			margin-top: 8px;
+		}
+	}
+	@include below($breakpoint-mobile) {
+		&__sidebar {
+			grid-template-columns: 1fr;
+		}
+		&__account {
+			display: none;
+		}
+		&__date-controls {
+			.v-btn {
+				min-width: 36px;
+			}
+		}
+		&__toolbar {
+			gap: 6px;
+		}
+		&__view-controls button {
+			border: 0;
+			background: transparent;
+			padding: 7px 10px;
+		}
+		&__legend {
+			gap: 4px;
+		}
+	}
+}
+// Диалоги Vuetify находятся в отдельном контейнере за пределами .clinic.
+.v-overlay-container {
+	.clinic__form-row {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 12px;
+	}
+	.clinic__form-actions, .clinic__detail-actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: 8px;
+	}
+	.clinic__details {
+		display: grid;
+		grid-template-columns: 120px 1fr;
+		gap: 12px;
+		margin-bottom: 20px;
+		dt {
+			color: $muted;
+		}
+		dd {
+			margin: 0;
+			overflow-wrap: anywhere;
+			white-space: pre-wrap;
+			small {
+				display: block;
+				color: $muted;
+			}
+		}
+	}
+}

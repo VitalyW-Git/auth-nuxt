@@ -19,3 +19,24 @@ $radius-large: 32px;
 		@content;
 	}
 }
+
+// Состояния записей из макета кабинета клиники Penpot.
+$pending-bg: #fff3e4;
+$pending-ink: #965000;
+$pending-line: #ffb568;
+$completed-bg: #f1f5f7;
+$cancelled-bg: #fdebec;
+$cancelled-ink: #b52c32;
+$cancelled-line: #ec9398;
+$confirmed-line: #96dedf;
+
+$radius-control: 12px;
+$radius-navigation: 14px;
+$radius-schedule: 20px;
+$radius-appointment: 11px;
+$radius-toggle: 9px;
+$radius-round: 50%;
+$radius-pill: 999px;
+$breakpoint-mobile: 600px;
+$breakpoint-tablet: 960px;
+$breakpoint-desktop: 1280px;

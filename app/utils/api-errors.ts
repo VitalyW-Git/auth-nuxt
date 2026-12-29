@@ -1,5 +1,5 @@
 import { AxiosError } from 'axios'
-import type { NestErrorBodyInterface } from '~/types/interface/NestErrorBodyInterface'
+import type { NestErrorBodyInterface } from '~/types/shared/interface/NestErrorBodyInterface'
 
 /**
  * ValidationPipe возвращает message массивом строк, остальные исключения Nest —

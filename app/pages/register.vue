@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { RegisterPayloadInterface } from '~/types/interface/RegisterPayloadInterface'
+import type { RegisterPayloadInterface } from '~/types/auth/interface/RegisterPayloadInterface'
 
 const { register } = useAuth()
 
